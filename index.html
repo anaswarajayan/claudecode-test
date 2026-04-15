@@ -26,6 +26,21 @@
     <button id="resetBtn" class="reset-btn">Reset Game</button>
   </main>
 
+  <!-- Win Modal -->
+  <div id="winModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-marquee-wrap">
+        <div class="modal-marquee">
+          <span id="marqueeText"></span>
+          <span id="marqueeText2"></span>
+        </div>
+      </div>
+      <div id="modalEmoji" class="modal-emoji"></div>
+      <p id="modalMessage" class="modal-message"></p>
+      <button id="modalResetBtn" class="reset-btn modal-reset">Play Again</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

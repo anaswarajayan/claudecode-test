@@ -1,6 +1,12 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const resetBtn = document.getElementById("resetBtn");
+const winModal = document.getElementById("winModal");
+const marqueeText = document.getElementById("marqueeText");
+const marqueeText2 = document.getElementById("marqueeText2");
+const modalEmoji = document.getElementById("modalEmoji");
+const modalMessage = document.getElementById("modalMessage");
+const modalResetBtn = document.getElementById("modalResetBtn");
 
 const winPatterns = [
   [0, 1, 2],
@@ -34,12 +40,14 @@ function handleCellClick(event) {
     statusText.textContent = `Player ${currentPlayer} wins!`;
     gameActive = false;
     disableAllCells();
+    showModal(`Player ${currentPlayer} Wins!`, currentPlayer === "X" ? "🟣" : "🔵");
     return;
   }
 
   if (!board.includes("")) {
     statusText.textContent = "It's a draw!";
     gameActive = false;
+    showModal("It's a Draw!", "🤝");
     return;
   }
 
@@ -60,6 +68,15 @@ function disableAllCells() {
   });
 }
 
+function showModal(message, emoji) {
+  const text = `🏆 ${message} 🏆`;
+  marqueeText.textContent = text;
+  marqueeText2.textContent = text;
+  modalEmoji.textContent = emoji;
+  modalMessage.textContent = message;
+  winModal.hidden = false;
+}
+
 function resetGame() {
   board = Array(9).fill("");
   currentPlayer = "X";
@@ -71,6 +88,7 @@ function resetGame() {
     cell.disabled = false;
     delete cell.dataset.mark;
   });
+  winModal.hidden = true;
 }
 
 cells.forEach((cell) => {
@@ -78,3 +96,4 @@ cells.forEach((cell) => {
 });
 
 resetBtn.addEventListener("click", resetGame);
+modalResetBtn.addEventListener("click", resetGame);
